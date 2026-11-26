@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YojanaSetu AI - Discover Government Schemes Instantly</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Background Elements for Premium Look -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="logo-text">
+                    <h1>YojanaSetu<span class="text-gradient">AI</span></h1>
+                    <p>Scheme Discovery Bridge</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="header-search-btn" class="icon-btn" title="Search Schemes" aria-label="Search Schemes">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
+                    <!-- Sun Icon (visible in Dark Mode) -->
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon (visible in Light Mode) -->
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Progress Indicator -->
+        <div class="progress-bar-container">
+            <div class="progress-step active" data-step="1">
+                <span class="step-num">1</span>
+                <span class="step-label">Identity</span>
+            </div>
+            <div class="progress-line" id="line-1-2"></div>
+            <div class="progress-step" data-step="2">
+                <span class="step-num">2</span>
+                <span class="step-label">Details</span>
+            </div>
+            <div class="progress-line" id="line-2-3"></div>
+            <div class="progress-step" data-step="3">
+                <span class="step-num">3</span>
+                <span class="step-label">Schemes</span>
+            </div>
+        </div>
+
+        <!-- Main Screen Containers -->
+        <main class="main-content">
+            
+            <!-- SCREEN 1: Profile Selection -->
+            <section id="screen-1" class="screen-panel active">
+                <div class="screen-header">
+                    <h2>Who are you?</h2>
+                    <p>Select your primary identity to discover tailored government benefits.</p>
+                    <p class="app-purpose">YojanaSetu AI was created to simplify the discovery of Indian government welfare programs. Our purpose is to bridge the gap between citizens and their rightful benefits through instant eligibility matching and personalized AI explanations in local languages.</p>
+                </div>
+
+                <div class="profile-grid">
+                    <!-- Student Card -->
+                    <div class="profile-card glass-panel feature-card-blue" data-role="Student">
+                        <div class="card-icon-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                                <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/>
+                            </svg>
+                        </div>
+                        <h3>Student</h3>
+                        <p>Scholarships, education loans, and skill certifications</p>
+                        <div class="select-indicator"></div>
+                    </div>
+
+                    <!-- Farmer Card -->
+                    <div class="profile-card glass-panel feature-card-teal" data-role="Farmer">
+                        <div class="card-icon-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a15 15 0 0 1 0 30M12 2v30M2 12h20"/>
+                                <path d="M12 8a4 4 0 0 1 4 4c0 3-4 8-4 8s-4-5-4-8a4 4 0 0 1 4-4z"/>
+                            </svg>
+                        </div>
+                        <h3>Farmer</h3>
+                        <p>Direct income support, crop insurance, and equipment subsidies</p>
+                        <div class="select-indicator"></div>
+                    </div>
+
+                    <!-- Woman Card -->
+                    <div class="profile-card glass-panel feature-card-violet" data-role="Woman">
+                        <div class="card-icon-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="5"/>
+                                <path d="M12 13v9M9 16h6M12 18H9"/>
+                            </svg>
+                        </div>
+                        <h3>Woman</h3>
+                        <p>Savings certificates, self-help groups, and welfare incentives</p>
+                        <div class="select-indicator"></div>
+                    </div>
+
+                    <!-- Entrepreneur Card -->
+                    <div class="profile-card glass-panel feature-card-blue" data-role="Entrepreneur">
+                        <div class="card-icon-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                            </svg>
+                        </div>
+                        <h3>Entrepreneur</h3>
+                        <p>Collateral-free business loans, startup grants, and toolkit training</p>
+                        <div class="select-indicator"></div>
+                    </div>
+
+                    <!-- Senior Citizen Card -->
+                    <div class="profile-card glass-panel feature-card-teal" data-role="Senior Citizen">
+                        <div class="card-icon-container">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/>
+                                <path d="M12 6a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/>
+                                <path d="M8 14c1.5-1 3.5-1 6 0"/>
+                            </svg>
+                        </div>
+                        <h3>Senior Citizen</h3>
+                        <p>Pensions, affordable healthcare, and counseling helplines</p>
+                        <div class="select-indicator"></div>
+                    </div>
+                </div>
+
+                <div class="screen-footer text-center" style="display: flex; gap: 1rem; justify-content: center; align-items: center; flex-wrap: wrap;">
+                    <button id="btn-goto-search" class="btn secondary-btn btn-large btn-transition">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="margin-right: 0.35rem; vertical-align: middle;">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>Search & Browse All</span>
+                    </button>
+                    <button id="btn-to-screen-2" class="btn primary-btn btn-large btn-transition btn-primary-glow" disabled>
+                        <span>Next Step</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 2: Basic Questions -->
+            <section id="screen-2" class="screen-panel">
+                <div class="screen-header">
+                    <h2>Tell us about yourself</h2>
+                    <p>Answer a few simple questions to check your exact program eligibility.</p>
+                </div>
+
+                <div class="form-container glass-card">
+                    <form id="profile-form">
+                        <!-- Row 1: Age & Gender -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-age">Your Age (Years)</label>
+                                <div class="input-wrapper">
+                                    <input type="number" id="input-age" name="age" min="1" max="120" value="25" required>
+                                    <span class="input-addon">Years</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Gender</label>
+                                <div class="gender-pill-group">
+                                    <label class="gender-pill">
+                                        <input type="radio" name="gender" value="Male" checked>
+                                        <span>Male</span>
+                                    </label>
+                                    <label class="gender-pill">
+                                        <input type="radio" name="gender" value="Female">
+                                        <span>Female</span>
+                                    </label>
+                                    <label class="gender-pill">
+                                        <input type="radio" name="gender" value="Any">
+                                        <span>Other</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: State & Annual Income -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="select-state">State / UT</label>
+                                <select id="select-state" name="state" required>
+                                    <option value="" disabled>— Select State / UT —</option>
+                                    <optgroup label="States">
+                                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                                        <option value="Assam">Assam</option>
+                                        <option value="Bihar">Bihar</option>
+                                        <option value="Chhattisgarh">Chhattisgarh</option>
+                                        <option value="Goa">Goa</option>
+                                        <option value="Gujarat">Gujarat</option>
+                                        <option value="Haryana">Haryana</option>
+                                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                                        <option value="Jharkhand">Jharkhand</option>
+                                        <option value="Karnataka">Karnataka</option>
+                                        <option value="Kerala">Kerala</option>
+                                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                        <option value="Maharashtra">Maharashtra</option>
+                                        <option value="Manipur">Manipur</option>
+                                        <option value="Meghalaya">Meghalaya</option>
+                                        <option value="Mizoram">Mizoram</option>
+                                        <option value="Nagaland">Nagaland</option>
+                                        <option value="Odisha">Odisha</option>
+                                        <option value="Punjab">Punjab</option>
+                                        <option value="Rajasthan">Rajasthan</option>
+                                        <option value="Sikkim">Sikkim</option>
+                                        <option value="Tamil Nadu">Tamil Nadu</option>
+                                        <option value="Telangana">Telangana</option>
+                                        <option value="Tripura">Tripura</option>
+                                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                        <option value="Uttarakhand">Uttarakhand</option>
+                                        <option value="West Bengal">West Bengal</option>
+                                    </optgroup>
+                                    <optgroup label="Union Territories">
+                                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                                        <option value="Chandigarh">Chandigarh</option>
+                                        <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                                        <option value="Delhi" selected>Delhi (NCT)</option>
+                                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                                        <option value="Ladakh">Ladakh</option>
+                                        <option value="Lakshadweep">Lakshadweep</option>
+                                        <option value="Puducherry">Puducherry</option>
+                                    </optgroup>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+                                <label for="input-income">Annual Family Income (₹)</label>
+                                <div class="income-slider-container">
+                                    <div class="input-wrapper">
+                                        <span class="input-addon">₹</span>
+                                        <input type="number" id="input-income" name="income" min="0" max="2000000" step="10000" value="300000" required>
+                                    </div>
+                                    <input type="range" id="slider-income" min="50000" max="1500000" step="25000" value="300000" class="income-range">
+                                    <div class="slider-marks">
+                                        <span>50k</span>
+                                        <span>3L</span>
+                                        <span>6L</span>
+                                        <span>10L</span>
+                                        <span>15L+</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="screen-footer flex-between">
+                    <button id="btn-back-to-screen-1" class="btn secondary-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back</span>
+                    </button>
+                    <button id="btn-find-schemes" class="btn primary-btn btn-large btn-transition btn-primary-glow">
+                        <span id="btn-find-text">Match My Schemes</span>
+                        <div class="spinner hidden" id="find-spinner"></div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 3: Results Panel -->
+            <section id="screen-3" class="screen-panel">
+                <div class="screen-header">
+                    <h2>Personalized Recommendations</h2>
+                    <p id="results-count-text">We found matching schemes based on your profile.</p>
+                </div>
+
+                <div class="results-dashboard-layout">
+                    <!-- Left: Schemes List -->
+                    <div class="schemes-sidebar">
+                        <div class="list-title">
+                            <h3>Matched Opportunities</h3>
+                        </div>
+                        <div class="schemes-list-container" id="matched-schemes-list">
+                            <!-- Dynamically loaded scheme cards -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Selected Scheme Detail & AI Explanation -->
+                    <div class="scheme-details-view" id="scheme-details-pane">
+                        
+                        <!-- Default empty state -->
+                        <div class="details-empty-state" id="details-empty-state">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+                                    <line x1="9" y1="9" x2="15" y2="9" />
+                                    <line x1="9" y1="13" x2="15" y2="13" />
+                                    <line x1="9" y1="17" x2="13" y2="17" />
+                                </svg>
+                            </div>
+                            <h3>Select a Scheme</h3>
+                            <p>Choose a scheme from the list on the left to see complete details and generate AI-powered eligibility explanations.</p>
+                        </div>
+
+                        <!-- Active Details View (Hidden initially) -->
+                        <div class="details-active-content hidden" id="details-active-content">
+                            <div class="details-header">
+                                <div class="header-main">
+                                    <span class="category-badge" id="detail-badge">Category</span>
+                                    <h3 id="detail-name">Scheme Name</h3>
+                                    <p id="detail-desc">Scheme Description here...</p>
+                                </div>
+                                <a id="detail-apply-link" href="#" target="_blank" class="btn primary-btn btn-sm btn-transition btn-primary-glow">
+                                    <span>Official Portal</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="details-grid">
+                                <div class="detail-card benefit-card">
+                                    <div class="card-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" class="text-green">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                        <h4>Financial Benefit</h4>
+                                    </div>
+                                    <p id="detail-benefit">Benefit details go here.</p>
+                                </div>
+
+                                <div class="detail-card documents-card">
+                                    <div class="card-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" class="text-blue">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                            <polyline points="10 9 9 9 8 9"></polyline>
+                                        </svg>
+                                        <h4>Required Documents</h4>
+                                    </div>
+                                    <ul id="detail-documents">
+                                        <!-- Documents checklist -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- AI Assistant Section -->
+                            <div class="ai-assistant-container glass-card">
+                                <div class="ai-box-header">
+                                    <div class="ai-logo-tag">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" class="pulse-icon">
+                                            <polygon points="12 2 2 7 12 12 22 7 12 2 12 2"/>
+                                            <polyline points="2 17 12 22 22 17"/>
+                                            <polyline points="2 12 12 17 22 12"/>
+                                        </svg>
+                                        <span>YojanaSetu AI Assistant</span>
+                                    </div>
+                                    <div class="ai-actions">
+                                        <button id="btn-generate-ai" class="btn primary-btn btn-sm shiny-btn btn-transition btn-primary-glow">
+                                            <span>Generate AI Explanation</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- AI Loading Placeholder -->
+                                <div class="ai-loading-skeleton hidden" id="ai-loading-box">
+                                    <div class="skeleton-line w-full"></div>
+                                    <div class="skeleton-line w-3-4"></div>
+                                    <div class="skeleton-line w-5-6"></div>
+                                </div>
+
+                                <!-- AI Result View -->
+                                <div class="ai-result-pane hidden" id="ai-result-pane">
+                                    <div class="ai-lang-tabs">
+                                        <button class="tab-btn active" data-lang="en">English Explanation</button>
+                                        <button class="tab-btn" data-lang="hi">हिंदी स्पष्टीकरण (Hindi)</button>
+                                    </div>
+                                    <div class="tab-contents">
+                                        <div class="tab-pane active" id="ai-text-en">
+                                            <!-- AI English Text -->
+                                        </div>
+                                        <div class="tab-pane" id="ai-text-hi">
+                                            <!-- AI Hindi Text -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="screen-footer flex-center">
+                    <button id="btn-restart" class="btn secondary-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                        <span>Start Over</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCREEN 4: Search & Filter Dashboard -->
+            <section id="screen-search" class="screen-panel">
+                <div class="screen-header">
+                    <button id="search-btn-back" class="btn-back">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="vertical-align: middle;">
+                            <line x1="19" y1="12" x2="5" y2="12"></line>
+                            <polyline points="12 19 5 12 12 5"></polyline>
+                        </svg>
+                        <span>Back</span>
+                    </button>
+                    <h2>Search & Filter Schemes</h2>
+                    <p>Browse and search the entire database of schemes with live filters.</p>
+                </div>
+
+                <div class="search-filter-panel glass-card">
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="search-keyword" placeholder="Search by name, benefits, description or keywords...">
+                    </div>
+                    
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>Category Pills</label>
+                            <div class="filter-pills" id="search-filter-category">
+                                <button class="filter-pill active" data-value="All">All</button>
+                                <button class="filter-pill" data-value="Farmer">Farmer</button>
+                                <button class="filter-pill" data-value="Student">Student</button>
+                                <button class="filter-pill" data-value="Woman">Woman</button>
+                                <button class="filter-pill" data-value="Entrepreneur">Entrepreneur</button>
+                                <button class="filter-pill" data-value="Senior Citizen">Senior Citizen</button>
+                                <button class="filter-pill" data-value="General">General</button>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-row-two-col">
+                            <div class="filter-group">
+                                <label for="search-filter-gender">Gender Requirement</label>
+                                <select id="search-filter-gender">
+                                    <option value="All">Any Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="search-filter-state">State Eligibility</label>
+                                <select id="search-filter-state">
+                                    <option value="All">All India / National</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="search-slider-income">Max Family Income: <span id="search-results-income-display">₹2,000,000</span></label>
+                            <div class="income-slider-container">
+                                <div style="display: none;">
+                                    <input type="number" id="search-input-income" value="2000000">
+                                </div>
+                                <input type="range" id="search-slider-income" min="50000" max="2000000" step="25000" value="2000000" class="income-range">
+                                <div class="slider-marks">
+                                    <span>50k</span>
+                                    <span>5L</span>
+                                    <span>10L</span>
+                                    <span>15L</span>
+                                    <span>20L+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-dashboard-layout">
+                    <!-- Left: Schemes List -->
+                    <div class="schemes-sidebar">
+                        <div class="list-title">
+                            <h3 id="search-results-count">All Schemes (0)</h3>
+                        </div>
+                        <div class="schemes-list-container" id="search-schemes-list">
+                            <!-- Loaded scheme list items -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Selected Scheme Detail & AI Explanation -->
+                    <div class="scheme-details-view" id="search-details-pane">
+                        <!-- Default empty state -->
+                        <div class="details-empty-state" id="search-details-empty-state">
+                            <div class="empty-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="4" y="4" width="16" height="16" rx="2" ry="2" />
+                                    <line x1="9" y1="9" x2="15" y2="9" />
+                                    <line x1="9" y1="13" x2="15" y2="13" />
+                                    <line x1="9" y1="17" x2="13" y2="17" />
+                                </svg>
+                            </div>
+                            <h3>Select a Scheme</h3>
+                            <p>Choose a scheme from the list on the left to see complete details and generate AI-powered eligibility explanations.</p>
+                        </div>
+
+                        <!-- Active Details View -->
+                        <div class="details-active-content hidden" id="search-details-active-content">
+                            <div class="details-header">
+                                <div class="header-main">
+                                    <span class="category-badge" id="search-detail-badge">Category</span>
+                                    <h3 id="search-detail-name">Scheme Name</h3>
+                                    <p id="search-detail-desc">Scheme Description here...</p>
+                                </div>
+                                <a id="search-detail-apply-link" href="#" target="_blank" class="btn primary-btn btn-sm btn-transition btn-primary-glow">
+                                    <span>Official Portal</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                </a>
+                            </div>
+
+                            <div class="details-grid">
+                                <div class="detail-card benefit-card">
+                                    <div class="card-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" class="text-green">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                        <h4>Financial Benefit</h4>
+                                    </div>
+                                    <p id="search-detail-benefit">Benefit details go here.</p>
+                                </div>
+
+                                <div class="detail-card documents-card">
+                                    <div class="card-title">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" class="text-blue">
+                                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                            <polyline points="14 2 14 8 20 8"></polyline>
+                                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                                            <polyline points="10 9 9 9 8 9"></polyline>
+                                        </svg>
+                                        <h4>Required Documents</h4>
+                                    </div>
+                                    <ul id="search-detail-documents">
+                                        <!-- Documents checklist -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- AI Assistant Section -->
+                            <div class="ai-assistant-container glass-card">
+                                <div class="ai-box-header">
+                                    <div class="ai-logo-tag">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" class="pulse-icon">
+                                            <polygon points="12 2 2 7 12 12 22 7 12 2 12 2"/>
+                                            <polyline points="2 17 12 22 22 17"/>
+                                            <polyline points="2 12 12 17 22 12"/>
+                                        </svg>
+                                        <span>YojanaSetu AI Assistant</span>
+                                    </div>
+                                    <div class="ai-actions">
+                                        <button id="search-btn-generate-ai" class="btn primary-btn btn-sm shiny-btn btn-transition btn-primary-glow">
+                                            <span>Generate AI Explanation</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- AI Loading Placeholder -->
+                                <div class="ai-loading-skeleton hidden" id="search-ai-loading-box">
+                                    <div class="skeleton-line w-full"></div>
+                                    <div class="skeleton-line w-3-4"></div>
+                                    <div class="skeleton-line w-5-6"></div>
+                                </div>
+
+                                <!-- AI Result View -->
+                                <div class="ai-result-pane hidden" id="search-ai-result-pane">
+                                    <div class="ai-lang-tabs">
+                                        <button class="tab-btn active" data-lang="en">English Explanation</button>
+                                        <button class="tab-btn" data-lang="hi">हिंदी स्पष्टीकरण (Hindi)</button>
+                                    </div>
+                                    <div class="tab-contents">
+                                        <div class="tab-pane active" id="search-ai-text-en">
+                                            <!-- AI English Text -->
+                                        </div>
+                                        <div class="tab-pane" id="search-ai-text-hi">
+                                            <!-- AI Hindi Text -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer-nav text-center">
+            <p>Made with 🤍 for Indian Citizens. Discovers 200+ popular schemes in real-time.</p>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
